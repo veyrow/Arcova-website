@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcova Studio — Architecture Crafted for Eternity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0e0d0c;
+  --ink-soft:#2c2a28;
+  --ink-muted:#6b6560;
+  --ink-faint:#a09b95;
+  --paper:#f7f5f2;
+  --paper-warm:#ede9e3;
+  --paper-card:#faf8f5;
+  --rule:#d8d3cc;
+  --rule-soft:#e8e4df;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-inout:cubic-bezier(0.76,0,0.24,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* GRAIN OVERLAY */
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  pointer-events:none;
+  z-index:1000;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:128px 128px;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;
+  width:8px;height:8px;
+  background:var(--ink);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .3s var(--ease-out),height .3s var(--ease-out),background .3s,border .3s;
+  mix-blend-mode:multiply;
+}
+.cursor.large{
+  width:44px;height:44px;
+  background:transparent;
+  border:1px solid var(--ink);
+}
+
+/* ─── NAVIGATION ─── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:500;
+  padding:2rem 3.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  mix-blend-mode:multiply;
+  transition:opacity .4s;
+}
+.nav-logo{
+  font-family:var(--serif);
+  font-size:1.15rem;
+  font-weight:400;
+  letter-spacing:.08em;
+  color:var(--ink);
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;
+  gap:3rem;
+  list-style:none;
+}
+.nav-links a{
+  font-size:.68rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{
+  font-size:.68rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:.1rem;
+  transition:opacity .3s;
+}
+.nav-cta:hover{opacity:.45}
+
+/* ─── HERO ─── */
+.hero{
+  height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3.5rem 5rem;
+  position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  font-size:.65rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  margin-bottom:2.5rem;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(3.5rem,6vw,7.5rem);
+  font-weight:300;
+  line-height:1.0;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.hero-title em{font-style:italic;font-weight:300}
+.hero-scroll{
+  position:absolute;
+  bottom:4rem;right:3.5rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+  z-index:3;
+}
+.hero-scroll span{
+  font-size:.6rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  writing-mode:vertical-rl;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:var(--rule);
+  position:relative;
+  overflow:hidden;
+}
+.scroll-line::after{
+  content:'';
+  position:absolute;
+  top:-100%;left:0;
+  width:100%;height:100%;
+  background:var(--ink);
+  animation:scrollAnim 2s var(--ease-inout) infinite;
+}
+@keyframes scrollAnim{
+  0%{top:-100%}
+  50%,100%{top:100%}
+}
+.hero-image-panel{
+  position:relative;
+  overflow:hidden;
+}
+.hero-image-panel::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(14,13,12,.15) 100%);
+  z-index:1;
+}
+.hero-canvas{
+  width:100%;height:100%;
+  background:#18160f;
+  position:relative;
+  overflow:hidden;
+}
+.hero-canvas-inner{
+  width:100%;height:100%;
+  transition:transform 8s ease-out;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-strip{
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:.9rem 0;
+  overflow:hidden;
+  white-space:nowrap;
+  background:var(--paper);
+  position:relative;
+  z-index:2;
+}
+.marquee-inner{
+  display:inline-flex;
+  animation:marquee 28s linear infinite;
+  gap:4rem;
+}
+.marquee-inner span{
+  font-size:.63rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.marquee-sep{color:var(--rule);margin:0 1rem}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ─── SECTION COMMONS ─── */
+section{padding:8rem 3.5rem}
+.section-label{
+  font-size:.62rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  margin-bottom:.8rem;
+}
+.section-number{
+  font-family:var(--serif);
+  font-size:.85rem;
+  color:var(--ink-faint);
+  margin-bottom:3rem;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.24s}
+.reveal-delay-3{transition-delay:.36s}
+.reveal-delay-4{transition-delay:.48s}
+
+/* ─── PROJECTS ─── */
+.projects{
+  background:var(--paper);
+  padding-top:6rem;
+  padding-bottom:0;
+}
+.projects-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:4rem;
+  padding-bottom:1.5rem;
+  border-bottom:1px solid var(--rule);
+}
+.projects-title{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,4vw,4rem);
+  font-weight:300;
+  line-height:1.1;
+  color:var(--ink);
+}
+.projects-title em{font-style:italic}
+.view-all{
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+  text-decoration:none;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:.1rem;
+  transition:color .3s,border-color .3s;
+  white-space:nowrap;
+  margin-bottom:.3rem;
+}
+.view-all:hover{color:var(--ink);border-color:var(--ink)}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--rule);
+}
+.project-item{
+  background:var(--paper);
+  position:relative;
+  overflow:hidden;
+  cursor:none;
+}
+.project-item:first-child{grid-row:span 2}
+.project-thumb{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
+.project-item:first-child .project-thumb{height:100%;min-height:600px}
+.project-thumb svg{
+  width:100%;
+  height:100%;
+  display:block;
+  transition:transform .8s var(--ease-out);
+}
+.project-item:hover .project-thumb svg{transform:scale(1.04)}
+.project-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,13,12,.65) 0%,transparent 55%);
+  opacity:0;
+  transition:opacity .4s;
+  z-index:1;
+}
+.project-item:hover .project-overlay{opacity:1}
+.project-info{
+  padding:1.5rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  border-top:1px solid var(--rule-soft);
+}
+.project-name{
+  font-family:var(--serif);
+  font-size:1.3rem;
+  font-weight:400;
+  color:var(--ink);
+}
+.project-meta{text-align:right}
+.project-type{
+  font-size:.62rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.project-year{
+  font-size:.62rem;
+  letter-spacing:.06em;
+  color:var(--ink-faint);
+  margin-top:.25rem;
+}
+.project-arrow{
+  position:absolute;
+  top:1.5rem;right:2rem;
+  font-size:.7rem;
+  letter-spacing:.1em;
+  color:var(--paper);
+  opacity:0;
+  transform:translateX(-8px);
+  transition:opacity .3s,transform .3s;
+  z-index:2;
+}
+.project-item:hover .project-arrow{opacity:1;transform:translateX(0)}
+
+/* ─── PHILOSOPHY ─── */
+.philosophy{
+  background:var(--ink);
+  color:var(--paper);
+  padding:10rem 3.5rem;
+}
+.phil-grid{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:8rem;
+  align-items:start;
+}
+.philosophy .section-label{color:rgba(247,245,242,.35)}
+.philosophy .section-number{color:rgba(247,245,242,.18)}
+.phil-quote{
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,3.5vw,3.2rem);
+  font-weight:300;
+  line-height:1.35;
+  color:var(--paper);
+  margin-bottom:3rem;
+  font-style:normal;
+}
+.phil-quote em{font-style:italic;opacity:.65}
+.phil-body{
+  font-size:.82rem;
+  line-height:1.95;
+  color:rgba(247,245,242,.5);
+  max-width:42ch;
+  margin-bottom:2rem;
+}
+.phil-stats{
+  display:flex;
+  gap:4rem;
+  margin-top:5rem;
+  padding-top:3rem;
+  border-top:1px solid rgba(247,245,242,.1);
+  flex-wrap:wrap;
+}
+.stat-num{
+  font-family:var(--serif);
+  font-size:3.5rem;
+  font-weight:300;
+  color:var(--paper);
+  line-height:1;
+}
+.stat-label{
+  font-size:.6rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(247,245,242,.3);
+  margin-top:.5rem;
+}
+
+/* ─── SERVICES ─── */
+.services{background:var(--paper-warm)}
+.services-intro{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  margin-bottom:5rem;
+  align-items:end;
+}
+.services-title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,3.5vw,3.4rem);
+  font-weight:300;
+  line-height:1.1;
+}
+.services-title em{font-style:italic}
+.services-desc{
+  font-size:.82rem;
+  line-height:1.95;
+  color:var(--ink-muted);
+  max-width:38ch;
+}
+.services-list{border-top:1px solid var(--rule)}
+.service-item{
+  display:grid;
+  grid-template-columns:3.5rem 1fr auto;
+  align-items:start;
+  padding:2rem 0;
+  border-bottom:1px solid var(--rule);
+  gap:2rem;
+  transition:padding-left .4s var(--ease-out),background .3s;
+  cursor:none;
+}
+.service-item:hover{padding-left:1.2rem}
+.service-num{
+  font-family:var(--serif);
+  font-size:.85rem;
+  color:var(--ink-faint);
+  padding-top:.2rem;
+}
+.service-name{
+  font-family:var(--serif);
+  font-size:1.45rem;
+  font-weight:400;
+  color:var(--ink);
+  margin-bottom:.5rem;
+}
+.service-desc-text{
+  font-size:.78rem;
+  line-height:1.85;
+  color:var(--ink-muted);
+  max-width:46ch;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .5s var(--ease-out),margin .4s;
+}
+.service-item:hover .service-desc-text{max-height:120px;margin-top:.5rem}
+.service-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin-top:.75rem;
+}
+.service-tag{
+  font-size:.57rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:.22rem .65rem;
+  border:1px solid var(--rule);
+  color:var(--ink-muted);
+}
+.service-arrow{
+  font-size:1.1rem;
+  color:var(--rule);
+  padding-top:.25rem;
+  transition:color .3s,transform .4s var(--ease-out);
+}
+.service-item:hover .service-arrow{color:var(--ink);transform:translateX(5px)}
+
+/* ─── AWARDS ─── */
+.awards{background:var(--paper)}
+.awards-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:end;
+  margin-bottom:4rem;
+  padding-bottom:2rem;
+  border-bottom:1px solid var(--rule);
+}
+.awards-title{
+  font-family:var(--serif);
+  font-size:clamp(2rem,3vw,3.2rem);
+  font-weight:300;
+  line-height:1.1;
+}
+.awards-title em{font-style:italic}
+.awards-note{
+  font-size:.8rem;
+  line-height:1.9;
+  color:var(--ink-muted);
+  max-width:36ch;
+}
+.award-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--rule);
+}
+.award-item{
+  background:var(--paper);
+  padding:2.2rem 2rem;
+  transition:background .35s;
+  cursor:none;
+}
+.award-item:hover{background:var(--paper-warm)}
+.award-org{
+  font-size:.58rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-bottom:1rem;
+}
+.award-name{
+  font-family:var(--serif);
+  font-size:1.05rem;
+  font-weight:400;
+  color:var(--ink);
+  margin-bottom:.4rem;
+  line-height:1.35;
+}
+.award-project{
+  font-size:.72rem;
+  color:var(--ink-muted);
+  margin-bottom:1rem;
+}
+.award-year{
+  font-family:var(--serif);
+  font-size:.8rem;
+  color:var(--ink-faint);
+}
+
+/* ─── CONTACT CTA ─── */
+.cta{
+  background:var(--ink);
+  padding:12rem 3.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cta::before{
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  border:1px solid rgba(247,245,242,.05);
+  border-radius:50%;
+  pointer-events:none;
+}
+.cta::after{
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:1000px;height:1000px;
+  border:1px solid rgba(247,245,242,.025);
+  border-radius:50%;
+  pointer-events:none;
+}
+.cta-inner{position:relative;z-index:2}
+.cta-eyebrow{
+  font-size:.62rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(247,245,242,.3);
+  margin-bottom:3rem;
+}
+.cta-title{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,7.5rem);
+  font-weight:300;
+  line-height:1.0;
+  color:var(--paper);
+  margin-bottom:4.5rem;
+}
+.cta-title em{font-style:italic;opacity:.55}
+.cta-btn{
+  display:inline-block;
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--paper);
+  text-decoration:none;
+  border:1px solid rgba(247,245,242,.28);
+  padding:1.25rem 3.5rem;
+  transition:background .4s,border-color .4s,color .4s;
+}
+.cta-btn:hover{
+  background:var(--paper);
+  color:var(--ink);
+  border-color:var(--paper);
+}
+.cta-email{
+  margin-top:2.5rem;
+  font-size:.75rem;
+  color:rgba(247,245,242,.25);
+  letter-spacing:.05em;
+}
+.cta-email a{
+  color:rgba(247,245,242,.45);
+  text-decoration:none;
+  border-bottom:1px solid rgba(247,245,242,.18);
+  transition:color .3s;
+}
+.cta-email a:hover{color:var(--paper)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(247,245,242,.07);
+  padding:4rem 3.5rem 2.5rem;
+  color:var(--paper);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;
+  margin-bottom:4rem;
+}
+.footer-logo{
+  font-family:var(--serif);
+  font-size:1.1rem;
+  font-weight:400;
+  letter-spacing:.08em;
+  color:var(--paper);
+  margin-bottom:1rem;
+}
+.footer-tagline{
+  font-size:.72rem;
+  line-height:1.85;
+  color:rgba(247,245,242,.28);
+  max-width:24ch;
+}
+.footer-col-title{
+  font-size:.57rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(247,245,242,.22);
+  margin-bottom:1.5rem;
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.85rem}
+.footer-col a{
+  font-size:.75rem;
+  color:rgba(247,245,242,.38);
+  text-decoration:none;
+  transition:color .3s;
+}
+.footer-col a:hover{color:var(--paper)}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(247,245,242,.07);
+}
+.footer-copy{
+  font-size:.63rem;
+  color:rgba(247,245,242,.18);
+  letter-spacing:.06em;
+}
+.footer-legal{display:flex;gap:2rem}
+.footer-legal a{
+  font-size:.63rem;
+  color:rgba(247,245,242,.18);
+  text-decoration:none;
+  letter-spacing:.06em;
+  transition:color .3s;
+}
+.footer-legal a:hover{color:rgba(247,245,242,.5)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:1.5rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.5rem}
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-left{padding:8rem 1.5rem 3rem}
+  .hero-image-panel{height:55vw;min-height:280px}
+  .project-grid{grid-template-columns:1fr}
+  .project-item:first-child{grid-row:auto}
+  .project-item:first-child .project-thumb{min-height:320px}
+  .phil-grid{grid-template-columns:1fr;gap:2rem}
+  .services-intro{grid-template-columns:1fr}
+  .awards-header{grid-template-columns:1fr}
+  .award-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:600px){
+  .award-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-title{font-size:2.8rem}
+  .hero-title{font-size:3rem}
+  .phil-stats{gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Arcova Studio</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#philosophy">Studio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#awards">Recognition</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow reveal">Est. 2009 &mdash; London &amp; Zürich</p>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Architecture<br>
+      <em>Crafted for</em><br>
+      Eternity
+    </h1>
+  </div>
+
+  <div class="hero-image-panel">
+    <div class="hero-canvas">
+      <div class="hero-canvas-inner" id="parallaxHero">
+        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">
+          <defs>
+            <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="100%" stop-color="#060504" stop-opacity="0.72"/>
+            </radialGradient>
+            <linearGradient id="groundFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c8b89a" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#1a1814" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="softBloom">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+
+          <!-- Night sky -->
+          <rect width="600" height="800" fill="#17150e"/>
+          <rect width="600" height="800" fill="url(#groundFade)"/>
+
+          <!-- Stars -->
+          <g fill="#d4cbb0" opacity="0.5">
+            <circle cx="38" cy="28" r="0.9"/><circle cx="82" cy="16" r="0.6"/>
+            <circle cx="130" cy="44" r="0.8"/><circle cx="164" cy="20" r="0.5"/>
+            <circle cx="215" cy="34" r="0.7"/><circle cx="258" cy="10" r="0.6"/>
+            <circle cx="324" cy="26" r="0.8"/><circle cx="384" cy="14" r="0.5"/>
+            <circle cx="426" cy="38" r="0.7"/><circle cx="525" cy="22" r="0.6"/>
+            <circle cx="565" cy="46" r="0.8"/><circle cx="592" cy="18" r="0.5"/>
+            <circle cx="56" cy="65" r="0.5"/><circle cx="108" cy="72" r="0.7"/>
+            <circle cx="340" cy="56" r="0.6"/><circle cx="490" cy="70" r="0.8"/>
+          </g>
+
+          <!-- Moon -->
+          <circle cx="482" cy="58" r="20" fill="#d8ccaa" opacity="0.5" filter="url(#softBloom)"/>
+          <circle cx="482" cy="58" r="14" fill="#ece0c0" opacity="0.42"/>
+
+          <!-- Horizon glow -->
+          <ellipse cx="300" cy="482" rx="380" ry="90" fill="#c0a060" opacity="0.035"/>
+          <ellipse cx="300" cy="482" rx="220" ry="45" fill="#d4b070" opacity="0.045"/>
+
+          <!-- Left flanking building -->
+          <rect x="0" y="280" width="170" height="520" fill="#0f0d0b"/>
+          <rect x="75" y="260" width="72" height="540" fill="#11100d"/>
+          <g fill="#c8a860" opacity="0.22">
+            <rect x="18" y="300" width="10" height="16" opacity="0.7"/>
+            <rect x="36" y="300" width="10" height="16" opacity="0.3"/>
+            <rect x="54" y="300" width="10" height="16" opacity="0.6"/>
+            <rect x="18" y="328" width="10" height="16" opacity="0.2"/>
+            <rect x="36" y="328" width="10" height="16" opacity="0.8"/>
+            <rect x="54" y="328" width="10" height="16" opacity="0.4"/>
+            <rect x="18" y="356" width="10" height="16" opacity="0.5"/>
+            <rect x="36" y="356" width="10" height="16" opacity="0.1"/>
+            <rect x="54" y="356" width="10" height="16" opacity="0.7"/>
+            <rect x="88" y="278" width="10" height="16" opacity="0.9"/>
+            <rect x="106" y="278" width="10" height="16" opacity="0.4"/>
+            <rect x="124" y="278" width="10" height="16" opacity="0.6"/>
+            <rect x="88" y="306" width="10" height="16" opacity="0.3"/>
+            <rect x="106" y="306" width="10" height="16" opacity="0.7"/>
+            <rect x="124" y="306" width="10" height="16" opacity="0.2"/>
+          </g>
+
+          <!-- Central tower -->
+          <rect x="182" y="60" width="236" height="740" fill="#0d0b09"/>
+          <!-- Facade horizontal rules -->
+          <rect x="182" y="260" width="236" height="1.5" fill="#1e1c16" opacity="0.7"/>
+          <rect x="182" y="360" width="236" height="1.5" fill="#1e1c16" opacity="0.6"/>
+          <rect x="182" y="460" width="236" height="1.5" fill="#1e1c16" opacity="0.5"/>
+          <!-- Window grid -->
+          <g fill="#c8b080">
+            <!-- Row 1 -->
+            <rect x="202" y="80" width="15" height="24" opacity="0.75"/>
+            <rect x="225" y="80" width="15" height="24" opacity="0.3"/>
+            <rect x="248" y="80" width="15" height="24" opacity="0.55"/>
+            <rect x="271" y="80" width="15" height="24" opacity="0.85"/>
+            <rect x="294" y="80" width="15" height="24" opacity="0.2"/>
+            <rect x="317" y="80" width="15" height="24" opacity="0.65"/>
+            <rect x="340" y="80" width="15" height="24" opacity="0.45"/>
+            <rect x="363" y="80" width="15" height="24" opacity="0.7"/>
+            <!-- Row 2 -->
+            <rect x="202" y="116" width="15" height="24" opacity="0.2"/>
+            <rect x="225" y="116" width="15" height="24" opacity="0.9"/>
+            <rect x="248" y="116" width="15" height="24" opacity="0.4"/>
+            <rect x="271" y="116" width="15" height="24" opacity="0.1"/>
+            <rect x="294" y="116" width="15" height="24" opacity="0.8"/>
+            <rect x="317" y="116" width="15" height="24" opacity="0.35"/>
+            <rect x="340" y="116" width="15" height="24" opacity="0.9"/>
+            <rect x="363" y="116" width="15" height="24" opacity="0.5"/>
+            <!-- Row 3 -->
+            <rect x="202" y="152" width="15" height="24" opacity="0.6"/>
+            <rect x="225" y="152" width="15" height="24" opacity="0.15"/>
+            <rect x="248" y="152" width="15" height="24" opacity="0.85"/>
+            <rect x="271" y="152" width="15" height="24" opacity="0.4"/>
+            <rect x="294" y="152" width="15" height="24" opacity="0.2"/>
+            <rect x="317" y="152" width="15" height="24" opacity="0.7"/>
+            <rect x="340" y="152" width="15" height="24" opacity="0.55"/>
+            <rect x="363" y="152" width="15" height="24" opacity="0.8"/>
+            <!-- Row 4 -->
+            <rect x="202" y="188" width="15" height="24" opacity="0.35"/>
+            <rect x="225" y="188" width="15" height="24" opacity="0.7"/>
+            <rect x="248" y="188" width="15" height="24" opacity="0.1"/>
+            <rect x="271" y="188" width="15" height="24" opacity="0.6"/>
+            <rect x="294" y="188" width="15" height="24" opacity="0.9"/>
+            <rect x="317" y="188" width="15" height="24" opacity="0.25"/>
+            <rect x="340" y="188" width="15" height="24" opacity="0.5"/>
+            <rect x="363" y="188" width="15" height="24" opacity="0.4"/>
+            <!-- Row 5 -->
+            <rect x="202" y="224" width="15" height="24" opacity="0.8"/>
+            <rect x="225" y="224" width="15" height="24" opacity="0.4"/>
+            <rect x="248" y="224" width="15" height="24" opacity="0.6"/>
+            <rect x="271" y="224" width="15" height="24" opacity="0.25"/>
+            <rect x="294" y="224" width="15" height="24" opacity="0.5"/>
+            <rect x="317" y="224" width="15" height="24" opacity="0.85"/>
+            <rect x="340" y="224" width="15" height="24" opacity="0.3"/>
+            <rect x="363" y="224" width="15" height="24" opacity="0.7"/>
+            <!-- Rows below facade rules — sparser -->
+            <rect x="202" y="276" width="15" height="24" opacity="0.2"/>
+            <rect x="248" y="276" width="15" height="24" opacity="0.5"/>
+            <rect x="294" y="276" width="15" height="24" opacity="0.65"/>
+            <rect x="340" y="276" width="15" height="24" opacity="0.15"/>
+            <rect x="225" y="312" width="15" height="24" opacity="0.4"/>
+            <rect x="271" y="312" width="15" height="24" opacity="0.6"/>
+            <rect x="317" y="312" width="15" height="24" opacity="0.2"/>
+            <rect x="363" y="312" width="15" height="24" opacity="0.45"/>
+            <rect x="202" y="376" width="15" height="24" opacity="0.15"/>
+            <rect x="248" y="376" width="15" height="24" opacity="0.3"/>
+            <rect x="317" y="376" width="15" height="24" opacity="0.4"/>
+            <rect x="363" y="376" width="15" height="24" opacity="0.2"/>
+            <rect x="225" y="412" width="15" height="24" opacity="0.25"/>
+            <rect x="294" y="412" width="15" height="24" opacity="0.35"/>
+          </g>
+
+          <!-- Right flanking building -->
+          <rect x="440" y="240" width="160" height="560" fill="#0e0c0a"/>
+          <rect x="458" y="220" width="74" height="580" fill="#100e0c"/>
+          <g fill="#c8a860" opacity="0.22">
+            <rect x="468" y="260" width="10" height="16" opacity="0.6"/>
+            <rect x="486" y="260" width="10" height="16" opacity="0.9"/>
+            <rect x="504" y="260" width="10" height="16" opacity="0.3"/>
+            <rect x="468" y="288" width="10" height="16" opacity="0.2"/>
+            <rect x="486" y="288" width="10" height="16" opacity="0.7"/>
+            <rect x="504" y="288" width="10" height="16" opacity="0.8"/>
+            <rect x="468" y="316" width="10" height="16" opacity="0.5"/>
+            <rect x="486" y="316" width="10" height="16" opacity="0.1"/>
+            <rect x="450" y="260" width="10" height="16" opacity="0.7"/>
+            <rect x="450" y="288" width="10" height="16" opacity="0.4"/>
+            <rect x="450" y="316" width="10" height="16" opacity="0.6"/>
+            <rect x="522" y="260" width="10" height="16" opacity="0.5"/>
+            <rect x="540" y="260" width="10" height="16" opacity="0.8"/>
+            <rect x="522" y="292" width="10" height="16" opacity="0.3"/>
+            <rect x="540" y="292" width="10" height="16" opacity="0.6"/>
+          </g>
+
+          <!-- Ground plane -->
+          <rect x="0" y="484" width="600" height="316" fill="#0c0b09"/>
+          <rect x="182" y="484" width="236" height="10" fill="#1a1612" opacity="0.8"/>
+          <rect x="160" y="494" width="280" height="5" fill="#181410" opacity="0.5"/>
+          <!-- Plaza lines -->
+          <rect x="0" y="500" width="600" height="1" fill="#151310" opacity="0.6"/>
+          <rect x="0" y="520" width="600" height="1" fill="#151310" opacity="0.3"/>
+
+          <!-- Light shafts -->
+          <polygon points="240,0 305,0 325,484 218,484" fill="#d4c4a8" opacity="0.012"/>
+          <polygon points="285,0 360,0 368,484 265,484" fill="#d4c4a8" opacity="0.008"/>
+
+          <!-- Atmospheric haze -->
+          <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8a860" stop-opacity="0.04"/>
+            <stop offset="100%" stop-color="#c8a860" stop-opacity="0"/>
+          </linearGradient>
+          <rect x="0" y="440" width="600" height="80" fill="url(#haze)"/>
+
+          <!-- Foreground canopy -->
+          <rect x="0" y="740" width="600" height="60" fill="#0a0907"/>
+          <rect x="0" y="738" width="600" height="2" fill="#181510" opacity="0.9"/>
+
+          <!-- Caption -->
+          <text x="28" y="772" font-family="Georgia,serif" font-size="9" fill="#f7f5f2" opacity="0.22" letter-spacing="2.5">CANTON TOWER &nbsp;&middot;&nbsp; LONDON &nbsp;&middot;&nbsp; 2024</text>
+
+          <!-- Vignette -->
+          <rect width="600" height="800" fill="url(#vig)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Architectural Excellence</span><span class="marquee-sep">&mdash;</span>
+    <span>London &amp; Zürich</span><span class="marquee-sep">&mdash;</span>
+    <span>Residential</span><span class="marquee-sep">&mdash;</span>
+    <span>Cultural</span><span class="marquee-sep">&mdash;</span>
+    <span>Commercial</span><span class="marquee-sep">&mdash;</span>
+    <span>Urban Design</span><span class="marquee-sep">&mdash;</span>
+    <span>Heritage</span><span class="marquee-sep">&mdash;</span>
+    <span>Est. 2009</span><span class="marquee-sep">&mdash;</span>
+    <span>Architectural Excellence</span><span class="marquee-sep">&mdash;</span>
+    <span>London &amp; Zürich</span><span class="marquee-sep">&mdash;</span>
+    <span>Residential</span><span class="marquee-sep">&mdash;</span>
+    <span>Cultural</span><span class="marquee-sep">&mdash;</span>
+    <span>Commercial</span><span class="marquee-sep">&mdash;</span>
+    <span>Urban Design</span><span class="marquee-sep">&mdash;</span>
+    <span>Heritage</span><span class="marquee-sep">&mdash;</span>
+    <span>Est. 2009</span><span class="marquee-sep">&mdash;</span>
+  </div>
+</div>
+
+<!-- ─── PROJECTS ─── -->
+<section class="projects" id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <p class="section-label">Selected Work</p>
+      <h2 class="projects-title">Recent<br><em>Projects</em></h2>
+    </div>
+    <a href="#" class="view-all">View all projects &rarr;</a>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- Project 1 — tall left -->
+    <div class="project-item reveal">
+      <div class="project-thumb">
+        <svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="aspect-ratio:auto;height:100%;min-height:580px">
+          <rect width="400" height="620" fill="#1c1814"/>
+          <rect x="80" y="0" width="240" height="620" fill="#141210"/>
+          <!-- Window grid -->
+          <g fill="#c8a860" opacity="0.38">
+            <rect x="100" y="20" width="18" height="28" opacity="0.75"/>
+            <rect x="126" y="20" width="18" height="28" opacity="0.3"/>
+            <rect x="152" y="20" width="18" height="28" opacity="0.6"/>
+            <rect x="178" y="20" width="18" height="28" opacity="0.85"/>
+            <rect x="204" y="20" width="18" height="28" opacity="0.2"/>
+            <rect x="230" y="20" width="18" height="28" opacity="0.7"/>
+            <rect x="256" y="20" width="18" height="28" opacity="0.45"/>
+            <rect x="282" y="20" width="18" height="28" opacity="0.8"/>
+            <rect x="100" y="60" width="18" height="28" opacity="0.6"/>
+            <rect x="126" y="60" width="18" height="28" opacity="0.9"/>
+            <rect x="152" y="60" width="18" height="28" opacity="0.2"/>
+            <rect x="178" y="60" width="18" height="28" opacity="0.7"/>
+            <rect x="204" y="60" width="18" height="28" opacity="0.4"/>
+            <rect x="230" y="60" width="18" height="28" opacity="0.8"/>
+            <rect x="256" y="60" width="18" height="28" opacity="0.3"/>
+            <rect x="282" y="60" width="18" height="28" opacity="0.5"/>
+            <rect x="100" y="100" width="18" height="28" opacity="0.3"/>
+            <rect x="152" y="100" width="18" height="28" opacity="0.65"/>
+            <rect x="204" y="100" width="18" height="28" opacity="0.9"/>
+            <rect x="256" y="100" width="18" height="28" opacity="0.4"/>
+            <rect x="100" y="140" width="18" height="28" opacity="0.7"/>
+            <rect x="178" y="140" width="18" height="28" opacity="0.35"/>
+            <rect x="230" y="140" width="18" height="28" opacity="0.55"/>
+            <rect x="282" y="140" width="18" height="28" opacity="0.8"/>
+            <rect x="126" y="180" width="18" height="28" opacity="0.25"/>
+            <rect x="204" y="180" width="18" height="28" opacity="0.5"/>
+            <rect x="256" y="180" width="18" height="28" opacity="0.15"/>
+          </g>
+          <rect x="80" y="200" width="240" height="1.5" fill="#2a2420" opacity="0.7"/>
+          <rect x="80" y="142" width="240" height="1" fill="#2a2420" opacity="0.5"/>
+          <!-- Ground -->
+          <rect x="0" y="580" width="400" height="40" fill="#141210"/>
+          <radialGradient id="v1" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="#0c0a08" stop-opacity="0.65"/></radialGradient>
+          <rect width="400" height="620" fill="url(#v1)"/>
+          <text x="20" y="600" font-family="Georgia,serif" font-size="9" fill="#f7f5f2" opacity="0.22" letter-spacing="2.5">MAYFAIR RESIDENCE</text>
+        </svg>
+        <div class="project-overlay"></div>
+      </div>
+      <div class="project-info">
+        <div><h3 class="project-name">Mayfair Residence</h3></div>
+        <div class="project-meta">
+          <p class="project-type">Private Residential</p>
+          <p class="project-year">London, 2024</p>
+        </div>
+      </div>
+      <span class="project-arrow">View Project &rarr;</span>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-item reveal reveal-delay-1">
+      <div class="project-thumb" style="aspect-ratio:4/3">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+          <rect width="400" height="300" fill="#24201a"/>
+          <rect x="0" y="130" width="400" height="170" fill="#1a1612"/>
+          <rect x="0" y="118" width="400" height="16" fill="#0e0c0a"/>
+          <!-- Columns -->
+          <g fill="#0a0806">
+            <rect x="28" y="134" width="13" height="166"/>
+            <rect x="68" y="134" width="13" height="166"/>
+            <rect x="108" y="134" width="13" height="166"/>
+            <rect x="148" y="134" width="13" height="166"/>
+            <rect x="188" y="134" width="13" height="166"/>
+            <rect x="228" y="134" width="13" height="166"/>
+            <rect x="268" y="134" width="13" height="166"/>
+            <rect x="308" y="134" width="13" height="166"/>
+            <rect x="348" y="134" width="13" height="166"/>
+          </g>
+          <!-- Interior glow between columns -->
+          <g opacity="0.12" fill="#c8a860">
+            <rect x="41" y="134" width="27" height="100"/>
+            <rect x="81" y="134" width="27" height="100" opacity="0.5"/>
+            <rect x="121" y="134" width="27" height="100"/>
+            <rect x="161" y="134" width="27" height="100" opacity="0.7"/>
+            <rect x="201" y="134" width="27" height="100" opacity="0.35"/>
+            <rect x="241" y="134" width="27" height="100"/>
+            <rect x="281" y="134" width="27" height="100" opacity="0.6"/>
+            <rect x="321" y="134" width="27" height="100" opacity="0.4"/>
+          </g>
+          <!-- Sky clouds -->
+          <ellipse cx="120" cy="55" rx="110" ry="38" fill="#2a2620" opacity="0.35"/>
+          <ellipse cx="320" cy="75" rx="90" ry="28" fill="#2a2620" opacity="0.25"/>
+          <ellipse cx="60" cy="80" rx="60" ry="20" fill="#2a2620" opacity="0.2"/>
+          <rect x="0" y="246" width="400" height="54" fill="#141210"/>
+          <rect x="0" y="245" width="400" height="1.5" fill="#222018" opacity="0.8"/>
+          <radialGradient id="v2" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="#0c0a08" stop-opacity="0.55"/></radialGradient>
+          <rect width="400" height="300" fill="url(#v2)"/>
+          <text x="18" y="284" font-family="Georgia,serif" font-size="9" fill="#f7f5f2" opacity="0.22" letter-spacing="2.5">OSLO CULTURAL CENTRE</text>
+        </svg>
+        <div class="project-overlay"></div>
+      </div>
+      <div class="project-info">
+        <div><h3 class="project-name">Oslo Cultural Centre</h3></div>
+        <div class="project-meta">
+          <p class="project-type">Cultural / Public</p>
+          <p class="project-year">Oslo, 2023</p>
+        </div>
+      </div>
+      <span class="project-arrow">View Project &rarr;</span>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-item reveal reveal-delay-2">
+      <div class="project-thumb" style="aspect-ratio:4/3">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+          <rect width="400" height="300" fill="#1a1c20"/>
+          <rect x="120" y="0" width="160" height="300" fill="#161820"/>
+          <!-- Glass reflections -->
+          <g opacity="0.07" fill="#8ab0d4">
+            <polygon points="120,0 185,0 120,110"/>
+            <polygon points="200,0 280,0 200,130"/>
+            <polygon points="145,55 228,0 280,65 196,128"/>
+          </g>
+          <!-- Windows — blue-grey toned -->
+          <g fill="#a0b8d0" opacity="0.22">
+            <rect x="132" y="10" width="16" height="24" opacity="1"/>
+            <rect x="156" y="10" width="16" height="24" opacity="0.45"/>
+            <rect x="180" y="10" width="16" height="24" opacity="0.75"/>
+            <rect x="204" y="10" width="16" height="24" opacity="0.35"/>
+            <rect x="228" y="10" width="16" height="24" opacity="0.6"/>
+            <rect x="252" y="10" width="16" height="24" opacity="0.5"/>
+            <rect x="132" y="42" width="16" height="24" opacity="0.5"/>
+            <rect x="156" y="42" width="16" height="24" opacity="0.8"/>
+            <rect x="180" y="42" width="16" height="24" opacity="0.2"/>
+            <rect x="204" y="42" width="16" height="24" opacity="0.65"/>
+            <rect x="228" y="42" width="16" height="24" opacity="0.9"/>
+            <rect x="252" y="42" width="16" height="24" opacity="0.3"/>
+            <rect x="132" y="74" width="16" height="24" opacity="0.7"/>
+            <rect x="180" y="74" width="16" height="24" opacity="0.4"/>
+            <rect x="228" y="74" width="16" height="24" opacity="0.55"/>
+            <rect x="132" y="106" width="16" height="24" opacity="0.3"/>
+            <rect x="204" y="106" width="16" height="24" opacity="0.7"/>
+            <rect x="252" y="106" width="16" height="24" opacity="0.45"/>
+          </g>
+          <!-- Flanking low-rise -->
+          <rect x="0" y="90" width="112" height="210" fill="#14161a"/>
+          <rect x="295" y="108" width="105" height="192" fill="#14161a"/>
+          <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e2232" stop-opacity="0.9"/><stop offset="100%" stop-color="#1a1c20" stop-opacity="0"/></linearGradient>
+          <rect width="400" height="95" fill="url(#skyBlue)"/>
+          <radialGradient id="v3" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="#0c0e12" stop-opacity="0.6"/></radialGradient>
+          <rect width="400" height="300" fill="url(#v3)"/>
+          <text x="18" y="284" font-family="Georgia,serif" font-size="9" fill="#f7f5f2" opacity="0.22" letter-spacing="2.5">CANARY WHARF HQ</text>
+        </svg>
+        <div class="project-overlay"></div>
+      </div>
+      <div class="project-info">
+        <div><h3 class="project-name">Canary Wharf HQ</h3></div>
+        <div class="project-meta">
+          <p class="project-type">Commercial Office</p>
+          <p class="project-year">London, 2023</p>
+        </div>
+      </div>
+      <span class="project-arrow">View Project &rarr;</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PHILOSOPHY ─── -->
+<section class="philosophy" id="philosophy">
+  <div class="phil-grid">
+    <div>
+      <p class="section-label reveal">Studio</p>
+      <p class="section-number reveal reveal-delay-1">02</p>
+    </div>
+    <div>
+      <blockquote class="phil-quote reveal">
+        &ldquo;We do not build for<br>
+        <em>the moment &mdash;</em><br>
+        we build for memory.&rdquo;
+      </blockquote>
+      <p class="phil-body reveal reveal-delay-1">
+        Founded in 2009 by Elara Voss and Marco Sentini, Arcova Studio operates at the intersection of structural rigour and spatial poetry. Our work spans private residences, cultural institutions, and urban masterplans across Europe and the Middle East.
+      </p>
+      <p class="phil-body reveal reveal-delay-2">
+        Each project begins with a fundamental question: what should this space feel like in forty years? We design not for the photograph, but for the lived experience of generations.
+      </p>
+      <div class="phil-stats reveal reveal-delay-3">
+        <div>
+          <div class="stat-num">47</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="stat-num">16</div>
+          <div class="stat-label">Countries</div>
+        </div>
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+        <div>
+          <div class="stat-num">&pound;2.4B</div>
+          <div class="stat-label">Built Value</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services" id="services">
+  <div class="services-intro reveal">
+    <div>
+      <p class="section-label">What We Do</p>
+      <p class="section-number">03</p>
+      <h2 class="services-title">Design<br><em>Services</em></h2>
+    </div>
+    <p class="services-desc">From initial concept to final handover, we manage every dimension of the architectural process with exacting precision.</p>
+  </div>
+
+  <div class="services-list">
+    <div class="service-item reveal">
+      <span class="service-num">01</span>
+      <div>
+        <h3 class="service-name">Architectural Design</h3>
+        <p class="service-desc-text">Full architectural service from feasibility and concept design through to detailed technical drawings and construction administration. We work closely with structural and MEP engineers to deliver buildings of lasting distinction.</p>
+        <div class="service-tags">
+          <span class="service-tag">Concept</span>
+          <span class="service-tag">Schematic</span>
+          <span class="service-tag">Technical</span>
+          <span class="service-tag">Construction</span>
+        </div>
+      </div>
+      <span class="service-arrow">&rarr;</span>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <span class="service-num">02</span>
+      <div>
+        <h3 class="service-name">Interior Architecture</h3>
+        <p class="service-desc-text">Spatial planning and interior architecture that extends the logic of the building envelope into every room. Material selection, lighting design, and bespoke joinery conceived as a unified whole.</p>
+        <div class="service-tags">
+          <span class="service-tag">Spatial Planning</span>
+          <span class="service-tag">Lighting</span>
+          <span class="service-tag">Materials</span>
+          <span class="service-tag">Joinery</span>
+        </div>
+      </div>
+      <span class="service-arrow">&rarr;</span>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <span class="service-num">03</span>
+      <div>
+        <h3 class="service-name">Urban Masterplanning</h3>
+        <p class="service-desc-text">Large-scale urban design and masterplanning for mixed-use developments, cultural quarters, and residential neighbourhoods. We collaborate with city authorities and developers to shape places that endure.</p>
+        <div class="service-tags">
+          <span class="service-tag">Masterplanning</span>
+          <span class="service-tag">Mixed-Use</span>
+          <span class="service-tag">Urban Design</span>
+        </div>
+      </div>
+      <span class="service-arrow">&rarr;</span>
+    </div>
+    <div class="service-item reveal reveal-delay-3">
+      <span class="service-num">04</span>
+      <div>
+        <h3 class="service-name">Heritage &amp; Conservation</h3>
+        <p class="service-desc-text">Sensitive interventions within listed buildings and historic environments. We navigate complex planning constraints to bring new purpose to structures of cultural significance.</p>
+        <div class="service-tags">
+          <span class="service-tag">Listed Buildings</span>
+          <span class="service-tag">Restoration</span>
+          <span class="service-tag">Adaptive Reuse</span>
+        </div>
+      </div>
+      <span class="service-arrow">&rarr;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AWARDS ─── -->
+<section class="awards" id="awards">
+  <div class="awards-header reveal">
+    <div>
+      <p class="section-label">Recognition</p>
+      <p class="section-number">04</p>
+      <h2 class="awards-title">Awards &amp;<br><em>Honours</em></h2>
+    </div>
+    <p class="awards-note">Our work has been recognised by the foremost institutions in architecture, design, and construction globally.</p>
+  </div>
+
+  <div class="award-grid">
+    <div class="award-item reveal">
+      <p class="award-org">RIBA Awards</p>
+      <h3 class="award-name">National Award for Architecture</h3>
+      <p class="award-project">Mayfair Residence, London</p>
+      <p class="award-year">2024</p>
+    </div>
+    <div class="award-item reveal reveal-delay-1">
+      <p class="award-org">The Pritzker Prize Jury</p>
+      <h3 class="award-name">Special Recognition &mdash; Emerging Practice</h3>
+      <p class="award-project">Oslo Cultural Centre</p>
+      <p class="award-year">2023</p>
+    </div>
+    <div class="award-item reveal reveal-delay-2">
+      <p class="award-org">Wallpaper* Design Awards</p>
+      <h3 class="award-name">Best Private Residence</h3>
+      <p class="award-project">Villa Sentini, Lugano</p>
+      <p class="award-year">2023</p>
+    </div>
+    <div class="award-item reveal reveal-delay-3">
+      <p class="award-org">Architectural Review</p>
+      <h3 class="award-name">AR Future Projects Award</h3>
+      <p class="award-project">Thames Gateway Masterplan</p>
+      <p class="award-year">2022</p>
+    </div>
+    <div class="award-item reveal reveal-delay-1">
+      <p class="award-org">AJ Specification Awards</p>
+      <h3 class="award-name">Commercial Architecture of the Year</h3>
+      <p class="award-project">Canary Wharf HQ</p>
+      <p class="award-year">2022</p>
+    </div>
+    <div class="award-item reveal reveal-delay-2">
+      <p class="award-org">Dezeen Awards</p>
+      <h3 class="award-name">Longlisted &mdash; Cultural Building</h3>
+      <p class="award-project">Reykjavik Arts Pavilion</p>
+      <p class="award-year">2021</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT CTA ─── -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <p class="cta-eyebrow reveal">Begin Your Project</p>
+    <h2 class="cta-title reveal reveal-delay-1">
+      Let Us Build<br>
+      <em>Something</em><br>
+      Permanent
+    </h2>
+    <a href="mailto:enquiries@arcovastudio.com" class="cta-btn reveal reveal-delay-2">Begin a Conversation</a>
+    <p class="cta-email reveal reveal-delay-3">Or write directly to <a href="mailto:enquiries@arcovastudio.com">enquiries@arcovastudio.com</a></p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-logo">Arcova Studio</p>
+      <p class="footer-tagline">Architecture crafted for permanence. London &amp; Zürich.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Work</p>
+      <ul>
+        <li><a href="#">All Projects</a></li>
+        <li><a href="#">Residential</a></li>
+        <li><a href="#">Cultural</a></li>
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">Masterplanning</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Studio</p>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Philosophy</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Contact</p>
+      <ul>
+        <li><a href="#">London Office</a></li>
+        <li><a href="#">Zürich Office</a></li>
+        <li><a href="#">New Enquiries</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 Arcova Studio. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Settings</a>
+      <a href="#">Legal Notice</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── Custom cursor ───
+const cursor = document.getElementById('cursor');
+let mx = 0, my = 0, cx = 0, cy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cx += (mx - cx) * 0.14;
+  cy += (my - cy) * 0.14;
+  cursor.style.left = cx + 'px';
+  cursor.style.top  = cy + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, .project-item, .service-item, .award-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('large'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('large'));
+});
+
+// ─── Scroll reveal ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── Nav fade on scroll ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  nav.style.opacity = Math.max(0, 1 - s / 500);
+
+  // Hero parallax
+  const hero = document.getElementById('parallaxHero');
+  if (hero) hero.style.transform = `translateY(${s * 0.22}px)`;
+});
+</script>
+</body>
+</html>
